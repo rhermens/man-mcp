@@ -2,7 +2,7 @@
   "mcpServers": {
     "man": {
       "command": "cargo",
-      "args": ["run", "--manifest-path", "/home/roy/Projects/man-mcp/Cargo.toml"],
+      "args": ["run", "--manifest-path", "/home/roy/Projects/man-mcp/Cargo.toml", "--", "serve"],
       "type": "stdio"
     }
   }
