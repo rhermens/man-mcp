@@ -1,4 +1,4 @@
-# inventory-mcp
+# man-mcp
 
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that wraps `man`. Agents use it to search for local commands and read their manual pages.
 
@@ -16,7 +16,7 @@ The server uses the environment inherited from its MCP client. Set `PATH` to cho
 cargo build --release --locked
 ```
 
-The executable is `target/release/inventory-mcp`.
+The executable is `target/release/man-mcp`.
 
 ## Configure an MCP client
 
@@ -25,8 +25,8 @@ Add a stdio server to your client's MCP configuration. Replace the executable pa
 ```json
 {
   "mcpServers": {
-    "inventory": {
-      "command": "/absolute/path/to/inventory-mcp/target/release/inventory-mcp",
+    "man": {
+      "command": "/absolute/path/to/man-mcp/target/release/man-mcp",
       "args": [],
       "type": "stdio"
     }
@@ -39,13 +39,13 @@ For development, run the server through Cargo, as shown in [`.pi/mcp.json`](.pi/
 ```json
 {
   "mcpServers": {
-    "inventory": {
+    "man": {
       "command": "cargo",
       "args": [
         "run",
         "--locked",
         "--manifest-path",
-        "/absolute/path/to/inventory-mcp/Cargo.toml"
+        "/absolute/path/to/man-mcp/Cargo.toml"
       ],
       "type": "stdio"
     }
@@ -88,8 +88,8 @@ Runs `man <name>`:
 ## CLI
 
 ```bash
-inventory-mcp serve           # Run the MCP server over stdio.
-inventory-mcp query <SEARCH>  # Run the search tool once and print the result.
+man-mcp serve           # Run the MCP server over stdio.
+man-mcp query <SEARCH>  # Run the search tool once and print the result.
 ```
 
 `query` prints the MCP tool result in Rust debug format. Use it to test `search` from the terminal.
@@ -104,7 +104,7 @@ Build the default package:
 nix build
 ```
 
-The executable is `result/bin/inventory-mcp`. The package uses `man` and manual pages from the runtime environment.
+The executable is `result/bin/man-mcp`. The package uses `man` and manual pages from the runtime environment.
 
 Enter the development shell:
 

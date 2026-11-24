@@ -1,5 +1,5 @@
 {
-  description = "inventory-mcp";
+  description = "man-mcp";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";

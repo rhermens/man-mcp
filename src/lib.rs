@@ -31,7 +31,7 @@ pub struct DescribeRequest {
 }
 
 #[tool_handler(
-    name = "inventory-mcp",
+    name = "man-mcp",
     instructions = "Use this server to find local command-line tools and read their manual pages before choosing a command or its flags. Use search with a task keyword or command name to find candidate manual pages; it runs `man -k`. Use describe with a manual page name to read the full page; it runs `man`. Results come from the manual pages installed in the server's environment. This server does not execute the commands it finds."
 )]
 impl rmcp::ServerHandler for Inventory {}

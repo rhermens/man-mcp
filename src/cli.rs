@@ -2,13 +2,13 @@ use clap::{Parser, Subcommand};
 
 /// MCP server that wraps man for searching and reading manual pages.
 ///
-/// inventory-mcp exposes two MCP tools. The search tool runs `man -k`. The
+/// man-mcp exposes two MCP tools. The search tool runs `man -k`. The
 /// describe tool runs `man`. Results come from the manual pages that man
 /// finds in the server's environment.
 ///
 /// Set PATH to choose the man binary. Set MANPATH to choose the manual pages.
 #[derive(Debug, Parser)]
-#[command(name = "inventory-mcp", version, about, long_about)]
+#[command(name = "man-mcp", version, about, long_about)]
 pub struct CliArgs {
     #[command(subcommand)]
     pub command: Command,
