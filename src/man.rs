@@ -9,7 +9,7 @@ use qdrant_client::{
     },
 };
 use serde::Serialize;
-use std::sync::Mutex;
+use std::{io, sync::Mutex};
 use tokio::process::Command;
 use uuid::Uuid;
 
@@ -122,6 +122,27 @@ impl ManIndex {
             )
             .await;
         response.map(|r| r.result)
+    }
+
+    pub async fn describe(&self, name: String) -> Result<String, std::io::Error> {
+        let output = Command::new("man")
+            .args(["--", &name])
+            .env("MANWIDTH", "120")
+            .env_remove("MAN_KEEP_FORMATTING")
+            .output()
+            .await?;
+
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+
+        if output.status.success() {
+            Ok(stdout.to_string())
+        } else {
+            Err(io::Error::new(
+                io::ErrorKind::BrokenPipe,
+                stderr.to_string(),
+            ))
+        }
     }
 
     pub async fn index(&mut self) {

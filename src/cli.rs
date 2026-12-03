@@ -29,6 +29,9 @@ pub enum Command {
         /// Keyword to pass to `man -k`.
         search: String,
     },
+    Describe {
+        query: String,
+    },
     Setup,
     Index,
 }

@@ -20,6 +20,10 @@ async fn main() -> anyhow::Result<()> {
                 println!("{} - {}", item.get("name"), item.get("description"))
             }
         }
+        man_mcp::cli::Command::Describe { query } => {
+            let res = index.describe(query).await.expect("Query error");
+            println!("{}", res);
+        }
         man_mcp::cli::Command::Setup => {
             index.setup_collection().await;
         }

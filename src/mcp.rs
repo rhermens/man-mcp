@@ -5,7 +5,6 @@ use rmcp::{
     schemars, tool, tool_handler, tool_router,
 };
 use serde::Deserialize;
-use tokio::process::Command;
 
 use crate::man::ManIndex;
 
@@ -15,9 +14,7 @@ pub struct ManMcp {
 
 impl ManMcp {
     pub async fn new(index: ManIndex) -> Result<Self> {
-        Ok(Self {
-            index,
-        })
+        Ok(Self { index })
     }
 }
 
@@ -69,30 +66,9 @@ impl ManMcp {
         &self,
         Parameters(request): Parameters<DescribeRequest>,
     ) -> CallToolResult {
-        let output = match Command::new("man")
-            .args([
-                "--no-hyphenation",
-                "--no-justification",
-                "--pager=cat",
-                "--",
-                &request.name,
-            ])
-            .env("MANWIDTH", "120")
-            .env_remove("MAN_KEEP_FORMATTING")
-            .output()
-            .await
-        {
-            Ok(o) => o,
-            Err(err) => return CallToolResult::error(vec![ContentBlock::text(err.to_string())]),
-        };
-
-        let stdout = String::from_utf8_lossy(&output.stdout);
-        let stderr = String::from_utf8_lossy(&output.stderr);
-
-        if output.status.success() {
-            CallToolResult::success(vec![ContentBlock::text(stdout.to_string())])
-        } else {
-            CallToolResult::error(vec![ContentBlock::text(stderr)])
+        match self.index.describe(request.name).await {
+            Ok(o) => CallToolResult::success(vec![ContentBlock::text(o)]),
+            Err(e) => CallToolResult::error(vec![ContentBlock::text(e.to_string())]),
         }
     }
 }
