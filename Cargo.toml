@@ -3,13 +3,27 @@ name = "man-mcp"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = []
+cuda = ["fastembed/cuda"]
+metal = ["fastembed/metal"]
+
 [dependencies]
 anyhow = "1.0.104"
+fastembed = "7.1.2"
 clap = { version = "4.6.8", features = ["derive"] }
 rmcp = { version = "3.10.0", features = ["server", "macros", "transport-io"] }
 serde = { version = "1.0.229", features = ["derive"] }
 tokio = { version = "1.54.1", features = ["full"] }
+qdrant-client = "1.20.0"
+futures = "0.3.34"
+indicatif = { version = "0.18.6", features = ["futures"] }
+serde_json = "1.0.154"
+uuid = { version = "1.29.3", features = ["v5"] }
 
 [build-dependencies]
 clap = { version = "4.6.8", features = ["derive"] }
 clap_mangen = "0.3.4"
+
+[lints.rust]
+linker_messages = "allow"
