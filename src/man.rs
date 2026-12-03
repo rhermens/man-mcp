@@ -72,9 +72,15 @@ impl ManIndex {
             .build()
             .expect("Failed to build client");
 
-        let text_embedding_model =
-            TextEmbedding::try_new(TextInitOptions::new(TEXT_EMBEDDING_MODEL))
-                .expect("Failed to load embedding model");
+        // Absolute path, so the model cache doesn't depend on the working directory.
+        let cache_dir = dirs::cache_dir()
+            .expect("Failed to find user cache directory")
+            .join("man-mcp");
+
+        let text_embedding_model = TextEmbedding::try_new(
+            TextInitOptions::new(TEXT_EMBEDDING_MODEL).with_cache_dir(cache_dir),
+        )
+        .expect("Failed to load embedding model");
 
         Self {
             db,
