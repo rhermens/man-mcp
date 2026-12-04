@@ -229,7 +229,7 @@ impl ManIndex {
 
     pub async fn list_binaries(&self) -> Vec<Binary> {
         let output = Command::new("man")
-            .args(["-k", ".", "--sections", "1"])
+            .args(["-S", "1", "-k", "."])
             .output()
             .await
             .expect("Error querying man");
