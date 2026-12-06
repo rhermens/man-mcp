@@ -32,6 +32,4 @@ pub enum Command {
     Describe {
         query: String,
     },
-    Setup,
-    Index,
 }

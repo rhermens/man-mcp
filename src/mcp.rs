@@ -48,13 +48,7 @@ impl ManMcp {
             Ok(response) => CallToolResult::success(
                 response
                     .into_iter()
-                    .map(|point| {
-                        ContentBlock::text(format!(
-                            "{} - {}",
-                            point.get("name"),
-                            point.get("description")
-                        ))
-                    })
+                    .map(|bin| ContentBlock::text(format!("{} - {}", bin.name, bin.description)))
                     .collect(),
             ),
             Err(e) => CallToolResult::error(vec![ContentBlock::text(e.to_string())]),

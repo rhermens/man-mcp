@@ -17,8 +17,8 @@
           src = craneLib.cleanCargoSource ./.;
           strictDeps = true;
           nativeBuildInputs = with pkgs; [ pkg-config ];
-          buildInputs = [ pkgs.openssl ]
-            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.libiconv ];
+          buildInputs = with pkgs; [ ]
+            ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
         };
 
         cargoArtifacts = craneLib.buildDepsOnly commonArgs;

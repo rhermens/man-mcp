@@ -6,7 +6,7 @@ use rmcp::{ServiceExt, transport::stdio};
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let args = CliArgs::parse();
-    let mut index = ManIndex::new();
+    let index = ManIndex::new();
 
     match args.command {
         man_mcp::cli::Command::Serve => {
@@ -15,20 +15,14 @@ async fn main() -> anyhow::Result<()> {
             server.waiting().await?;
         }
         man_mcp::cli::Command::Query { search } => {
-            let res = index.search(search).await.expect("Query error");
+            let res = index.search(search).await?;
             for item in res {
-                println!("{} - {}", item.get("name"), item.get("description"))
+                println!("{} - {}", item.name, item.description);
             }
         }
         man_mcp::cli::Command::Describe { query } => {
-            let res = index.describe(query).await.expect("Query error");
+            let res = index.describe(query).await?;
             println!("{}", res);
-        }
-        man_mcp::cli::Command::Setup => {
-            index.setup_collection().await;
-        }
-        man_mcp::cli::Command::Index => {
-            index.index().await;
         }
     }
     Ok(())
